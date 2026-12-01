@@ -16,6 +16,9 @@ execute:
   echo: false
   output: true
 editor: source
+bibliography: bibliography.bib
+bibliographystyle: apa
+css: styles.css
 ---
 
 ```{r}
@@ -24,25 +27,25 @@ library(readxl)
 DATA <- read_xls("Sara_dataset.xls")
 ```
 
-## Brief Summary of the database's content {transition="convex"}
+## Brief Summary of the database's content {.smaller transition="convex"}
+
+. . . 
+
+**Sara dataset** refers to a **sample** defined by the **following features**:
 
 ::: incremental
-**Sara dataset** refers to a sample defined by the following features:
-
--   A group **of 100 undergraduate students** *(F: `r sum(DATA$gender == 1)`, M: `r sum(DATA$gender == 2)`)*
--   Coming from **5 different faculties** *(Psychology: `r sum(DATA$major == 1)`, Medicine: `r sum(DATA$major == 2)`, Biology: `r sum(DATA$major == 3)`, Sociology: `r sum(DATA$major == 4)`, Economics: `r sum(DATA$major == 5)` )*
--   Equally assigned to **4 experimental conditions** *(Cond-1: `r sum(DATA$cond == 1)`, Cond-2:`r sum(DATA$cond == 2)`, Cond-3: `r sum(DATA$cond == 3)`, Cond-4: `r sum(DATA$cond == 4)`)*[^1].
+-   A group [*of 100 undergraduate students*]{style="color:#C084FC;"} (F: `r sum(DATA$gender == 1)`, M: `r sum(DATA$gender == 2)`)
+-   Coming from [*5 different faculties*]{style="color:#C084FC;"} (Psychology: `r sum(DATA$major == 1)`, Medicine: `r sum(DATA$major == 2)`, Biology: `r sum(DATA$major == 3)`, Sociology: `r sum(DATA$major == 4)`, Economics: `r sum(DATA$major == 5)` )
+-   Equally assigned to [*4 experimental conditions*]{style="color:#C084FC;"} (Cond-1: `r sum(DATA$cond == 1)`, Cond-2:`r sum(DATA$cond == 2)`, Cond-3: `r sum(DATA$cond == 3)`, Cond-4: `r sum(DATA$cond == 4)`)[^1].
 :::
 
 [^1]: The number assigned to each condition stands for a progressive rise in terms of difficulty (1: easy,...,4:impossible)
 
 ##  {.smaller .unlisted}
 
-A total number of **10 Variables** has been measured on each subject, here is a Table summarizing the **main descriptive statistics** for each
+A total number of [*10 Variables*]{style="color:#C084FC;"} has been measured on each subject, here is a Table summarizing the [*main descriptive statistics*]{style="color:#C084FC;"} for each
 
 ```{r}
-#| echo: false
-
 vars <- c("phobia", "prevmath", "mathquiz", "statquiz",
           "hr_base", "hr_pre", "hr_post",
           "anx_base", "anx_pre", "anx_post")
@@ -56,15 +59,15 @@ knitr::kable(tabella_desc)
 ## A closer look to a few Correlation links
 
 ```{r}
-#| echo: true
-#| output-location: fragment
 r_val <- cor(DATA$phobia, DATA$statquiz, use = "complete.obs")
 r_val1 <-cor(DATA$phobia, DATA$mathquiz, use = "complete.obs")
 agg_mean <- aggregate(phobia ~ gender, data = DATA, FUN = mean, na.rm = TRUE)
 agg_mean1 <- aggregate(phobia ~ major, data = DATA, FUN = mean, na.rm = TRUE)
 ```
 
-The correlation values observed between [*Self-reported fear*]{style="color:grey;"} and the [*Scores obtained on a Statistics and Mathematics test*]{style="color:grey;"} are both moderate and negative [^2]
+. . .
+
+The correlation values observed between [*Self-reported fear*]{style="color:#C084FC;"} and the [*Scores obtained on a Statistics and Mathematics test*]{style="color:#C084FC;"} are both moderate and negative [^2]
 
 [^2]: The three Variables are all discrete quantitative and characterized by a range of values ranging from 0 to 10 and from 1 to 10 for the tests, respectively.
 
@@ -75,9 +78,13 @@ The correlation values observed between [*Self-reported fear*]{style="color:grey
 
 ##  Gender and Degree differences in terms of Fear of Math
 
-It also seems that in the considered sample [*females*]{style="color:grey;"} tend to have a higher medium value of [*fear of Math*]{style="color:grey;"} ($\bar{x}= 3.59$) than [*Males*]{style="color:grey;"} ($\bar{x} = 2.93$). In terms of [*Major*]{style="color:grey;"}, Students with a [*Psychology degree*]{style="color:grey;"} tend to experiment the highest values of [*fear*]{style="color:grey;"} ($\bar{x} = 3.86$), while [*Economics*]{style="color:grey;"} seems to be the faculty with the least difficulties ($\bar{x} = 2.30$).
+. . . 
+
+It also seems that in the considered sample [*Females*]{style="color:#C084FC;"} tend to have a higher medium value of [*Fear of Math*]{style="color:#C084FC;"} ($\bar{x}= 3.59$) than [*Males*]{style="color:#C084FC;"} ($\bar{x} = 2.93$). In terms of [*Major*]{style="color:#C084FC;"}, Students with a [*Psychology degree*]{style="color:#C084FC;"} tend to experiment the highest values of [*fear*]{style="color:#C084FC;"} ($\bar{x} = 3.86$), while [*Economics*]{style="color:#C084FC;"} seems to be the faculty with the least difficulties ($\bar{x} = 2.30$).
 
 ##  Graphs {.smaller}
+
+. . . 
 
 Let's have a closer look to the pre-mentioned data
 
@@ -97,7 +104,7 @@ plot(DATA$phobia, DATA$mathquiz, main = paste0("Correlation: r = ", round(r_val1
 ### Phobia: M vs F
 
 ```{r}
-barplot(agg_mean$phobia, names.arg = agg_mean$gender, main = "Mean phobia score by gender", xlab = "Gender", ylab = "Mean phobia", col = c("grey", "black"), ylim = c(0, max(agg_mean$phobia, na.rm = TRUE) * 1.2))
+barplot(agg_mean$phobia, names.arg = agg_mean$gender, main = "Mean phobia score by gender", xlab = "Gender", ylab = "Mean phobia", col = c("#8A2BE2", "black"), ylim = c(0, max(agg_mean$phobia, na.rm = TRUE) * 1.2))
 ```
 
 ### Phobia:different Majors
@@ -109,8 +116,21 @@ barplot(
   main = "Mean phobia score by major",
   xlab = "Major",
   ylab = "Mean phobia",
-  col = "grey",
+  col = "#8A2BE2",
   ylim = c(0, max(agg_mean1$phobia, na.rm = TRUE) * 1.2)
 )
 ```
 :::
+
+## Final considerations {.font-speciale}
+
+. . .
+
+None lmao, @stilton2024geronimo
+
+
+
+
+![](images/geronimo.png){.fragment .absolute bottom="0" right="50" width="250" height="350"}
+
+

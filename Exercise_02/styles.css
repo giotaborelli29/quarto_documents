@@ -1,0 +1,25 @@
+
+.reveal .slides section.font-speciale {
+  font-family: "Comic Sans MS", sans-serif !important;
+}
+
+
+.reveal .slides section.font-speciale h1,
+.reveal .slides section.font-speciale h2,
+.reveal .slides section.font-speciale h3 {
+  font-family: "Comic Sans MS", sans-serif !important;
+}
+
+#TOC ul,
+.reveal #TOC ul,
+#toc-slide ul {
+  list-style-type: decimal !important;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+#title-slide .title {
+  color: #8A2BE2 !important;
+}
