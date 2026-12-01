@@ -1,0 +1,116 @@
+---
+title: "Sara Dataset"
+author: "Giovanni Taborelli"
+format: 
+  revealjs:
+    css: stile.css
+    theme: dark
+    footer: "giovanni.taborelli@studenti.unipd.it"
+    toc: true
+    toc-title: Overview 
+    embed-resources: true
+    slide-number: c/t
+    incremental: true
+    transition: fade
+execute: 
+  echo: false
+  output: true
+editor: source
+---
+
+```{r}
+rm(list=ls())
+library(readxl)
+DATA <- read_xls("Sara_dataset.xls")
+```
+
+## Brief Summary of the database's content {transition="convex"}
+
+::: incremental
+**Sara dataset** refers to a sample defined by the following features:
+
+-   A group **of 100 undergraduate students** *(F: `r sum(DATA$gender == 1)`, M: `r sum(DATA$gender == 2)`)*
+-   Coming from **5 different faculties** *(Psychology: `r sum(DATA$major == 1)`, Medicine: `r sum(DATA$major == 2)`, Biology: `r sum(DATA$major == 3)`, Sociology: `r sum(DATA$major == 4)`, Economics: `r sum(DATA$major == 5)` )*
+-   Equally assigned to **4 experimental conditions** *(Cond-1: `r sum(DATA$cond == 1)`, Cond-2:`r sum(DATA$cond == 2)`, Cond-3: `r sum(DATA$cond == 3)`, Cond-4: `r sum(DATA$cond == 4)`)*[^1].
+:::
+
+[^1]: The number assigned to each condition stands for a progressive rise in terms of difficulty (1: easy,...,4:impossible)
+
+##  {.smaller .unlisted}
+
+A total number of **10 Variables** has been measured on each subject, here is a Table summarizing the **main descriptive statistics** for each
+
+```{r}
+#| echo: false
+
+vars <- c("phobia", "prevmath", "mathquiz", "statquiz",
+          "hr_base", "hr_pre", "hr_post",
+          "anx_base", "anx_pre", "anx_post")
+
+sub_dati <- as.data.frame(DATA[vars])
+tabella_desc <- data.frame(Variable = names(sub_dati), N = sapply(sub_dati, function(x) sum(!is.na(x))), Mean = round(sapply(sub_dati, mean, na.rm = TRUE), 2), SD   = round(sapply(sub_dati, sd, na.rm = TRUE), 2), Min = round(sapply(sub_dati, min, na.rm = TRUE), 2), Median = round(sapply(sub_dati, median, na.rm = TRUE), 2), Max = round(sapply(sub_dati, max, na.rm = TRUE), 2), row.names = NULL)
+
+knitr::kable(tabella_desc)
+```
+
+## A closer look to a few Correlation links
+
+```{r}
+#| echo: true
+#| output-location: fragment
+r_val <- cor(DATA$phobia, DATA$statquiz, use = "complete.obs")
+r_val1 <-cor(DATA$phobia, DATA$mathquiz, use = "complete.obs")
+agg_mean <- aggregate(phobia ~ gender, data = DATA, FUN = mean, na.rm = TRUE)
+agg_mean1 <- aggregate(phobia ~ major, data = DATA, FUN = mean, na.rm = TRUE)
+```
+
+The correlation values observed between [*Self-reported fear*]{style="color:grey;"} and the [*Scores obtained on a Statistics and Mathematics test*]{style="color:grey;"} are both moderate and negative [^2]
+
+[^2]: The three Variables are all discrete quantitative and characterized by a range of values ranging from 0 to 10 and from 1 to 10 for the tests, respectively.
+
+::: {style="text-align: center; font-size: 0.8em;"}
+-   Self Reported Fear - Scores on a Statistics test: $r = -0.39$, $p < 0.001$
+-   Self Reported Fear - Scores on a Mathematics pre-test: $r = -0.28$, $p < 0.001$
+:::
+
+##  Gender and Degree differences in terms of Fear of Math
+
+It also seems that in the considered sample [*females*]{style="color:grey;"} tend to have a higher medium value of [*fear of Math*]{style="color:grey;"} ($\bar{x}= 3.59$) than [*Males*]{style="color:grey;"} ($\bar{x} = 2.93$). In terms of [*Major*]{style="color:grey;"}, Students with a [*Psychology degree*]{style="color:grey;"} tend to experiment the highest values of [*fear*]{style="color:grey;"} ($\bar{x} = 3.86$), while [*Economics*]{style="color:grey;"} seems to be the faculty with the least difficulties ($\bar{x} = 2.30$).
+
+##  Graphs {.smaller}
+
+Let's have a closer look to the pre-mentioned data
+
+::: panel-tabset
+### Phobia-Statquiz
+
+```{r}
+plot(DATA$phobia, DATA$statquiz, main = paste0("Correlation: r = ", round(r_val, 2)), xlab = "Self reported fear of mathematics", ylab = "Score on a statistics test", pch = 19, col = rgb(0, 0, 0, 0.5))
+```
+
+### Phobia-mathquiz
+
+```{r}
+plot(DATA$phobia, DATA$mathquiz, main = paste0("Correlation: r = ", round(r_val1, 2)), xlab = "Self reported fear of mathematics", ylab = "Score on a math pre-test", pch = 19, col = rgb(0, 0, 0, 0.5))
+```
+
+### Phobia: M vs F
+
+```{r}
+barplot(agg_mean$phobia, names.arg = agg_mean$gender, main = "Mean phobia score by gender", xlab = "Gender", ylab = "Mean phobia", col = c("grey", "black"), ylim = c(0, max(agg_mean$phobia, na.rm = TRUE) * 1.2))
+```
+
+### Phobia:different Majors
+
+```{r}
+barplot(
+  agg_mean1$phobia,
+  names.arg = agg_mean1$major,
+  main = "Mean phobia score by major",
+  xlab = "Major",
+  ylab = "Mean phobia",
+  col = "grey",
+  ylim = c(0, max(agg_mean1$phobia, na.rm = TRUE) * 1.2)
+)
+```
+:::
