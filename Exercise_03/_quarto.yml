@@ -1,5 +1,6 @@
 project:
   type: book
+  output-dir: ../docs
 
 book:
   title: "Sara Dataset"
@@ -12,6 +13,7 @@ book:
     - summary1.qmd
     - summary2.qmd
     - references.qmd
+  
   
     
 bibliography: references.bib
