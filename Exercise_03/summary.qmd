@@ -1,0 +1,46 @@
+# A closer look at a few correlation links
+
+```{r}
+rm(list=ls())
+library(readxl)
+DATA <- read_xls("Sara_dataset.xls")
+```
+
+
+```{r}
+r_val <- cor(DATA$phobia, DATA$statquiz, use = "complete.obs")
+r_val1 <-cor(DATA$phobia, DATA$mathquiz, use = "complete.obs")
+agg_mean <- aggregate(phobia ~ gender, data = DATA, FUN = mean, na.rm = TRUE)
+agg_mean1 <- aggregate(phobia ~ major, data = DATA, FUN = mean, na.rm = TRUE)
+```
+
+The correlation values observed between [*Self-reported fear*]{style="color:#C084FC;"} and the [*Scores obtained on a Statistics and Mathematics test*]{style="color:#C084FC;"} are both moderate and negative [^2]
+
+[^2]: The three Variables are all discrete quantitative and characterized by a range of values ranging from 0 to 10 and from 1 to 10 for the tests, respectively.
+
+
+-   Self Reported Fear - Scores on a Statistics test: $r = -0.39$, $p < 0.001$
+-   Self Reported Fear - Scores on a Mathematics pre-test: $r = -0.28$, $p < 0.001$
+
+
+
+```{r}
+#| layout-ncol: 2 
+#| column: body-outset
+#| fig-width: 5
+#| fig-height: 4.5
+plot(DATA$phobia, DATA$statquiz, main = paste0("Correlation: r = ", round(r_val, 2)), xlab = "Self reported fear of mathematics", ylab = "Score on a statistics test", pch = 19, col = rgb(0, 0, 0, 0.5))
+
+plot(DATA$phobia, DATA$mathquiz, main = paste0("Correlation: r = ", round(r_val1, 2)), xlab = "Self reported fear of mathematics", ylab = "Score on a math pre-test", pch = 19, col = rgb(0, 0, 0, 0.5))
+
+```
+
+
+
+
+
+
+
+
+
+

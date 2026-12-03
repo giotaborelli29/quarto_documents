@@ -1,0 +1,37 @@
+project:
+  type: book
+
+book:
+  title: "Sara Dataset"
+  author: "Giovanni Taborelli"
+  date: "03.12.2026"
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - summary.qmd
+    - summary1.qmd
+    - summary2.qmd
+    - references.qmd
+  
+    
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - quartz
+      - brand
+  pdf:
+    documentclass: book
+    theme:
+      - quartz
+      - brand
+    toc: true
+    toc-title: "Overview"
+   
+      
+execute: 
+  echo: false
+   
+editor: visual
+

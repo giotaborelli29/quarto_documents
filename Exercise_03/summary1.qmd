@@ -1,0 +1,29 @@
+# Gender and Degree differences in terms of Fear of Math
+
+It also seems that in the considered sample [*Females*]{style="color:#C084FC;"} tend to have a higher medium value of [*Fear of Math*]{style="color:#C084FC;"} ($\bar{x}= 3.59$) than [*Males*]{style="color:#C084FC;"} ($\bar{x} = 2.93$). In terms of [*Major*]{style="color:#C084FC;"}, Students with a [*Psychology degree*]{style="color:#C084FC;"} tend to experiment the highest values of [*fear*]{style="color:#C084FC;"} ($\bar{x} = 3.86$), while [*Economics*]{style="color:#C084FC;"} seems to be the faculty with the least difficulties ($\bar{x} = 2.30$).
+
+```{r}
+library(readxl)
+DATA <- read_xls("Sara_dataset.xls")
+agg_mean <- aggregate(phobia ~ gender, data = DATA, FUN = mean, na.rm = TRUE)
+agg_mean1 <- aggregate(phobia ~ major, data = DATA, FUN = mean, na.rm = TRUE)
+```
+
+
+```{r}
+#| layout-ncol: 2 
+#| column: body-outset
+#| fig-width: 5
+#| fig-height: 4.5
+barplot(agg_mean$phobia, names.arg = agg_mean$gender, main = "Mean phobia score by gender", xlab = "Gender", ylab = "Mean phobia", col = c("#8A2BE2", "black"), ylim = c(0, max(agg_mean$phobia, na.rm = TRUE) * 1.2))
+barplot(
+  agg_mean1$phobia,
+  names.arg = agg_mean1$major,
+  main = "Mean phobia score by major",
+  xlab = "Major",
+  ylab = "Mean phobia",
+  col = "#8A2BE2",
+  ylim = c(0, max(agg_mean1$phobia, na.rm = TRUE) * 1.2)
+)
+```
+

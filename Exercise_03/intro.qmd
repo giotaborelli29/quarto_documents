@@ -1,0 +1,29 @@
+# Brief Summary of the database’s content
+
+**Sara dataset** refers to a **sample** defined by the **following features**:
+
+```{r}
+rm(list=ls())
+library(readxl)
+DATA <- read_xls("Sara_dataset.xls")
+```
+
+A group [*of 100 undergraduate students*]{style="color:#C084FC;"} (F: `r sum(DATA$gender == 1)`, M: `r sum(DATA$gender == 2)`) Coming from [*5 different faculties*]{style="color:#C084FC;"} (Psychology: `r sum(DATA$major == 1)`, Medicine: `r sum(DATA$major == 2)`, Biology: `r sum(DATA$major == 3)`, Sociology: `r sum(DATA$major == 4)`, Economics: `r sum(DATA$major == 5)` ) Equally assigned to [*4 experimental conditions*]{style="color:#C084FC;"} (Cond-1: `r sum(DATA$cond == 1)`, Cond-2:`r sum(DATA$cond == 2)`, Cond-3: `r sum(DATA$cond == 3)`, Cond-4: `r sum(DATA$cond == 4)`)[^1].
+
+
+A total number of [*10 Variables*]{style="color:#C084FC;"} has been measured on each subject, here is a Table summarizing the [*main descriptive statistics*]{style="color:#C084FC;"} for each
+
+```{r}
+vars <- c("phobia", "prevmath", "mathquiz", "statquiz",
+          "hr_base", "hr_pre", "hr_post",
+          "anx_base", "anx_pre", "anx_post")
+
+sub_dati <- as.data.frame(DATA[vars])
+tabella_desc <- data.frame(Variable = names(sub_dati), N = sapply(sub_dati, function(x) sum(!is.na(x))), Mean = round(sapply(sub_dati, mean, na.rm = TRUE), 2), SD   = round(sapply(sub_dati, sd, na.rm = TRUE), 2), Min = round(sapply(sub_dati, min, na.rm = TRUE), 2), Median = round(sapply(sub_dati, median, na.rm = TRUE), 2), Max = round(sapply(sub_dati, max, na.rm = TRUE), 2), row.names = NULL)
+
+knitr::kable(tabella_desc)
+```
+
+[^1]: The number assigned to each condition stands for a progressive rise in terms of difficulty (1: easy,...,4:impossible)
+
+
